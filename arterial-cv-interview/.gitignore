@@ -1,0 +1,15 @@
+.DS_Store
+**/.DS_Store
+**/.venv/
+**/.pytest_cache/
+**/node_modules/
+.env
+node_modules/
+out/
+dist/
+coverage/
+*.log
+__pycache__/
+.pytest_cache/
+.venv/
+

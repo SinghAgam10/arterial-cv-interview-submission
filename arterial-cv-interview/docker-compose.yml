@@ -1,0 +1,68 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: arterial
+      POSTGRES_PASSWORD: arterial
+      POSTGRES_DB: arterial_interview
+    ports:
+      - "54329:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arterial -d arterial_interview"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  pg_featureserv:
+    image: pramsey/pg_featureserv:latest
+    environment:
+      DATABASE_URL: postgres://arterial:arterial@postgres:5432/arterial_interview
+    ports:
+      - "9000:9000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  pg_tileserv:
+    image: pramsey/pg_tileserv:latest
+    environment:
+      DATABASE_URL: postgres://arterial:arterial@postgres:5432/arterial_interview
+    ports:
+      - "7800:7800"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    image: oven/bun:1.2
+    working_dir: /app
+    command: sh -lc "bun install && bun run dev"
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgres://arterial:arterial@postgres:5432/arterial_interview
+      PG_FEATURESERV_URL: http://pg_featureserv:9000
+      PG_TILESERV_URL: http://pg_tileserv:7800
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./api:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  viewer:
+    image: python:3.12-alpine
+    working_dir: /app
+    command: python -m http.server 8080 --bind 0.0.0.0
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./viewer:/app:ro
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

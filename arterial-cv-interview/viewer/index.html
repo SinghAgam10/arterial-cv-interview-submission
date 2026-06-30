@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arterial Interview Layer Viewer</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIINfQcpZhtFb6AQzZ0pI4r8rWHaY7kPMLw="
+      crossorigin=""
+    />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="https://unpkg.com/leaflet.vectorgrid@1.3.0/dist/Leaflet.VectorGrid.bundled.js"></script>
+    <style>
+      .leaflet-pane,
+      .leaflet-tile,
+      .leaflet-marker-icon,
+      .leaflet-marker-shadow,
+      .leaflet-tile-container,
+      .leaflet-pane > svg,
+      .leaflet-pane > canvas,
+      .leaflet-zoom-box,
+      .leaflet-image-layer,
+      .leaflet-layer {
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
+
+      .leaflet-container {
+        overflow: hidden;
+        background: #d8dee4;
+        outline-offset: 1px;
+        touch-action: none;
+      }
+
+      .leaflet-tile,
+      .leaflet-marker-icon,
+      .leaflet-marker-shadow {
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+
+      .leaflet-tile {
+        visibility: hidden;
+      }
+
+      .leaflet-tile-loaded {
+        visibility: inherit;
+      }
+
+      .leaflet-pane {
+        z-index: 400;
+      }
+
+      .leaflet-tile-pane {
+        z-index: 200;
+      }
+
+      .leaflet-overlay-pane {
+        z-index: 400;
+      }
+
+      .leaflet-shadow-pane {
+        z-index: 500;
+      }
+
+      .leaflet-marker-pane {
+        z-index: 600;
+      }
+
+      .leaflet-tooltip-pane {
+        z-index: 650;
+      }
+
+      .leaflet-popup-pane {
+        z-index: 700;
+      }
+
+      .leaflet-map-pane canvas {
+        z-index: 100;
+      }
+
+      .leaflet-map-pane svg {
+        z-index: 200;
+      }
+
+      .leaflet-control {
+        position: relative;
+        z-index: 800;
+        pointer-events: auto;
+      }
+
+      .leaflet-top,
+      .leaflet-bottom {
+        position: absolute;
+        z-index: 1000;
+        pointer-events: none;
+      }
+
+      .leaflet-top {
+        top: 0;
+      }
+
+      .leaflet-right {
+        right: 0;
+      }
+
+      .leaflet-bottom {
+        bottom: 0;
+      }
+
+      .leaflet-left {
+        left: 0;
+      }
+
+      .leaflet-control {
+        float: left;
+        clear: both;
+      }
+
+      .leaflet-right .leaflet-control {
+        float: right;
+      }
+
+      .leaflet-top .leaflet-control {
+        margin-top: 10px;
+      }
+
+      .leaflet-bottom .leaflet-control {
+        margin-bottom: 10px;
+      }
+
+      .leaflet-left .leaflet-control {
+        margin-left: 10px;
+      }
+
+      .leaflet-right .leaflet-control {
+        margin-right: 10px;
+      }
+
+      .leaflet-bar {
+        border-radius: 4px;
+        box-shadow: 0 1px 5px rgb(0 0 0 / 0.35);
+      }
+
+      .leaflet-bar a {
+        display: block;
+        width: 30px;
+        height: 30px;
+        border-bottom: 1px solid #ccc;
+        background: #fff;
+        color: #111827;
+        line-height: 30px;
+        text-align: center;
+        text-decoration: none;
+      }
+
+      .leaflet-bar a:first-child {
+        border-top-left-radius: 4px;
+        border-top-right-radius: 4px;
+      }
+
+      .leaflet-bar a:last-child {
+        border-bottom: 0;
+        border-bottom-right-radius: 4px;
+        border-bottom-left-radius: 4px;
+      }
+
+      .leaflet-bar a:hover {
+        background: #f3f4f6;
+      }
+
+      .leaflet-control-zoom-in,
+      .leaflet-control-zoom-out {
+        font: bold 20px/30px Arial, Helvetica, sans-serif;
+      }
+
+      .leaflet-control-attribution {
+        margin: 0;
+        padding: 2px 6px;
+        background: rgb(255 255 255 / 0.78);
+        color: #374151;
+        font-size: 11px;
+      }
+
+      .leaflet-control-attribution a {
+        color: #1f4f82;
+      }
+
+      .leaflet-popup {
+        position: absolute;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      .leaflet-popup-content-wrapper {
+        overflow: hidden;
+        border-radius: 3px;
+        background: #fff;
+        box-shadow: 0 2px 10px rgb(0 0 0 / 0.28);
+      }
+
+      .leaflet-popup-content {
+        width: 300px !important;
+        margin: 0;
+        text-align: left;
+        line-height: 1.35;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        color: #17202a;
+      }
+
+      body {
+        display: grid;
+        grid-template-rows: auto 1fr;
+      }
+
+      header {
+        display: grid;
+        gap: 10px;
+        padding: 12px 16px;
+        border-bottom: 1px solid #d8dee4;
+        background: #f7f9fb;
+      }
+
+      .controls {
+        display: grid;
+        grid-template-columns: minmax(220px, 1.1fr) minmax(220px, 1.1fr) minmax(150px, 0.55fr);
+        gap: 8px;
+        align-items: end;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      label {
+        display: grid;
+        gap: 4px;
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      input {
+        min-width: 0;
+        border: 1px solid #b8c2cc;
+        border-radius: 6px;
+        padding: 8px 10px;
+        font: inherit;
+      }
+
+      button {
+        border: 1px solid #17202a;
+        border-radius: 6px;
+        padding: 8px 12px;
+        background: #17202a;
+        color: white;
+        font: inherit;
+        font-weight: 650;
+        cursor: pointer;
+      }
+
+      button.secondary {
+        border-color: #9aa7b2;
+        background: #fff;
+        color: #17202a;
+      }
+
+      .mode {
+        display: inline-grid;
+        grid-template-columns: repeat(3, minmax(86px, auto));
+        overflow: hidden;
+        border: 1px solid #9aa7b2;
+        border-radius: 6px;
+        background: #fff;
+      }
+
+      .mode input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .mode span {
+        display: block;
+        padding: 8px 10px;
+        border-right: 1px solid #d8dee4;
+        color: #344054;
+        font-size: 13px;
+        font-weight: 650;
+        text-align: center;
+        cursor: pointer;
+      }
+
+      .mode label:last-child span {
+        border-right: 0;
+      }
+
+      .mode input:checked + span {
+        background: #17202a;
+        color: #fff;
+      }
+
+      #status {
+        min-height: 18px;
+        color: #52606d;
+        font-size: 12px;
+      }
+
+      .arcgis-popup {
+        color: #1f2933;
+        font-size: 12px;
+      }
+
+      .arcgis-popup__header {
+        display: grid;
+        gap: 2px;
+        padding: 10px 12px;
+        border-left: 5px solid var(--class-color, #17202a);
+        border-bottom: 1px solid #d8dee4;
+        background: #f7f9fb;
+      }
+
+      .arcgis-popup__title {
+        overflow-wrap: anywhere;
+        font-size: 15px;
+        font-weight: 750;
+      }
+
+      .arcgis-popup__subtitle {
+        color: #52606d;
+        font-size: 12px;
+      }
+
+      .arcgis-popup__table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .arcgis-popup__table th,
+      .arcgis-popup__table td {
+        padding: 7px 10px;
+        border-bottom: 1px solid #edf1f5;
+        vertical-align: top;
+      }
+
+      .arcgis-popup__table th {
+        width: 36%;
+        background: #fbfcfd;
+        color: #52606d;
+        font-weight: 650;
+        text-align: left;
+      }
+
+      .arcgis-popup__table td {
+        overflow-wrap: anywhere;
+        color: #17202a;
+      }
+
+      #map {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+      }
+
+      @media (max-width: 920px) {
+        .controls {
+          grid-template-columns: 1fr;
+        }
+
+        .mode {
+          width: 100%;
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Arterial Interview Layer Viewer</strong>
+      <div class="controls">
+        <label>
+          GeoJSON URL
+          <input id="geojsonUrl" value="http://localhost:3000/detections.geojson" />
+        </label>
+        <label>
+          Tile URL template
+          <input
+            id="tileUrl"
+            value="http://localhost:3000/tiles/detections/{z}/{x}/{y}.pbf"
+          />
+        </label>
+        <label>
+          Class filter
+          <input id="classLabel" placeholder="vehicle" />
+        </label>
+      </div>
+      <div class="actions">
+        <div class="mode" aria-label="Layer mode">
+          <label>
+            <input type="radio" name="layerMode" value="feature" checked />
+            <span>Feature</span>
+          </label>
+          <label>
+            <input type="radio" name="layerMode" value="tile" />
+            <span>Tiles</span>
+          </label>
+          <label>
+            <input type="radio" name="layerMode" value="both" />
+            <span>Both</span>
+          </label>
+        </div>
+        <button id="loadSelected">Load Selected</button>
+        <button class="secondary" id="loadFeature">Test Feature</button>
+        <button class="secondary" id="loadTiles">Test Tiles</button>
+        <button class="secondary" id="clearLayers">Clear</button>
+        <div id="status" role="status"></div>
+      </div>
+    </header>
+    <main id="map"></main>
+    <script>
+      const map = L.map("map").setView([39.7393, -104.9895], 17);
+      L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+        {
+          maxZoom: 22,
+          attribution:
+            "Tiles &copy; Esri; data &copy; OpenStreetMap contributors",
+        },
+      ).addTo(map);
+
+      let geoJsonLayer = null;
+      let geoJsonFeatures = [];
+      let vectorLayer = null;
+
+      const colorByClass = {
+        person: "#d92d20",
+        vehicle: "#7a5af8",
+        cyclist: "#0086c9",
+        traffic_sign: "#dc6803",
+        road_hazard: "#039855",
+      };
+
+      function escapeHtml(value) {
+        return String(value ?? "n/a").replace(/[&<>"']/g, (char) => {
+          const replacements = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          };
+          return replacements[char];
+        });
+      }
+
+      function titleCase(value) {
+        return String(value || "unknown")
+          .replace(/[_-]+/g, " ")
+          .replace(/\b\w/g, (letter) => letter.toUpperCase());
+      }
+
+      function formatConfidence(value) {
+        const numeric = Number(value);
+        if (!Number.isFinite(numeric)) {
+          return "n/a";
+        }
+        return `${Math.round(numeric * 100)}%`;
+      }
+
+      function popupHtml(properties = {}) {
+        const label = properties.classLabel || "unknown";
+        const color = colorByClass[label] || "#17202a";
+        const rows = [
+          ["Class", titleCase(label)],
+          ["Confidence", formatConfidence(properties.confidence)],
+          ["Detection ID", properties.detectionId],
+          ["Image ID", properties.imageId],
+          ["Batch ID", properties.batchId],
+        ];
+
+        return `
+          <section class="arcgis-popup" style="--class-color: ${escapeHtml(color)}">
+            <div class="arcgis-popup__header">
+              <div class="arcgis-popup__title">${escapeHtml(titleCase(label))}</div>
+              <div class="arcgis-popup__subtitle">${escapeHtml(properties.detectionId)}</div>
+            </div>
+            <table class="arcgis-popup__table">
+              <tbody>
+                ${rows
+                  .map(
+                    ([name, value]) =>
+                      `<tr><th>${escapeHtml(name)}</th><td>${escapeHtml(value)}</td></tr>`,
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </section>
+        `;
+      }
+
+      function styleFeature(feature) {
+        const label = feature.properties?.classLabel || "unknown";
+        return {
+          color: colorByClass[label] || "#17202a",
+          fillColor: colorByClass[label] || "#17202a",
+          fillOpacity: 0.35,
+          radius: 7,
+          weight: 2,
+        };
+      }
+
+      function setStatus(message) {
+        document.getElementById("status").textContent = message;
+      }
+
+      function buildGeoJsonUrl() {
+        const base = document.getElementById("geojsonUrl").value;
+        const classLabel = document.getElementById("classLabel").value.trim();
+        const url = new URL(base);
+        if (classLabel) {
+          url.searchParams.set("classLabel", classLabel);
+        }
+        return url;
+      }
+
+      function buildTileUrl() {
+        const template = document.getElementById("tileUrl").value;
+        const classLabel = document.getElementById("classLabel").value.trim();
+        const separator = template.includes("?") ? "&" : "?";
+        return classLabel
+          ? `${template}${separator}classLabel=${encodeURIComponent(classLabel)}`
+          : template;
+      }
+
+      function removeGeoJsonLayer() {
+        if (geoJsonLayer) {
+          map.removeLayer(geoJsonLayer);
+          geoJsonLayer = null;
+        }
+        geoJsonFeatures = [];
+      }
+
+      function removeVectorLayer() {
+        if (vectorLayer) {
+          map.removeLayer(vectorLayer);
+          vectorLayer = null;
+        }
+      }
+
+      async function loadGeoJson() {
+        removeGeoJsonLayer();
+        const url = buildGeoJsonUrl();
+        const response = await fetch(url);
+        if (!response.ok) {
+          throw new Error(`GeoJSON request failed with ${response.status}`);
+        }
+        const data = await response.json();
+        geoJsonFeatures = data.features ?? [];
+        geoJsonLayer = L.geoJSON(data, {
+          pointToLayer(feature, latlng) {
+            return L.circleMarker(latlng, styleFeature(feature));
+          },
+          style: styleFeature,
+          onEachFeature(feature, layer) {
+            const content = popupHtml(feature.properties);
+            layer.bindPopup(content, {
+              maxWidth: 340,
+              className: "attribute-popup",
+            });
+            layer.on("click", (event) => {
+              L.popup({
+                maxWidth: 340,
+                className: "attribute-popup",
+              })
+                .setLatLng(event.latlng)
+                .setContent(content)
+                .openOn(map);
+            });
+          },
+        }).addTo(map);
+        if (geoJsonLayer.getBounds().isValid()) {
+          map.fitBounds(geoJsonLayer.getBounds(), { padding: [40, 40], maxZoom: 18 });
+        }
+        setStatus(`Feature layer: ${data.features?.length ?? 0} features`);
+      }
+
+      function loadVectorTiles() {
+        removeVectorLayer();
+        vectorLayer = L.vectorGrid.protobuf(buildTileUrl(), {
+          vectorTileLayerStyles: {
+            detection_map_features(properties) {
+              const label = properties.classLabel || "unknown";
+              const color = colorByClass[label] || "#17202a";
+              return {
+                color,
+                fillColor: color,
+                fillOpacity: 0.25,
+                weight: 2,
+              };
+            },
+          },
+          interactive: true,
+        }).addTo(map);
+        vectorLayer.on("click", (event) => {
+          L.popup({
+            maxWidth: 340,
+            className: "attribute-popup",
+          })
+            .setLatLng(event.latlng)
+            .setContent(popupHtml(event.layer.properties))
+            .openOn(map);
+        });
+        setStatus("Tile layer loaded");
+      }
+
+      function pointInRing(point, ring) {
+        let inside = false;
+        const [lng, lat] = point;
+        for (let i = 0, j = ring.length - 1; i < ring.length; j = i, i += 1) {
+          const [lngI, latI] = ring[i];
+          const [lngJ, latJ] = ring[j];
+          const intersects =
+            latI > lat !== latJ > lat &&
+            lng < ((lngJ - lngI) * (lat - latI)) / (latJ - latI) + lngI;
+          if (intersects) {
+            inside = !inside;
+          }
+        }
+        return inside;
+      }
+
+      function featureContainsLatLng(feature, latlng) {
+        const geometry = feature.geometry;
+        if (!geometry) {
+          return false;
+        }
+
+        const point = [latlng.lng, latlng.lat];
+        if (geometry.type === "Polygon") {
+          const rings = geometry.coordinates ?? [];
+          if (!rings.length || !pointInRing(point, rings[0])) {
+            return false;
+          }
+          return !rings.slice(1).some((ring) => pointInRing(point, ring));
+        }
+
+        if (geometry.type === "Point") {
+          const [lng, lat] = geometry.coordinates ?? [];
+          return map.distance(latlng, L.latLng(lat, lng)) <= 12;
+        }
+
+        return false;
+      }
+
+      map.on("click", (event) => {
+        if (!geoJsonFeatures.length) {
+          return;
+        }
+        const feature = geoJsonFeatures.find((candidate) =>
+          featureContainsLatLng(candidate, event.latlng),
+        );
+        if (!feature) {
+          return;
+        }
+        L.popup({
+          maxWidth: 340,
+          className: "attribute-popup",
+        })
+          .setLatLng(event.latlng)
+          .setContent(popupHtml(feature.properties))
+          .openOn(map);
+      });
+
+      async function loadMode(mode) {
+        setStatus("Loading...");
+        try {
+          if (mode === "feature") {
+            removeVectorLayer();
+            await loadGeoJson();
+          } else if (mode === "tile") {
+            removeGeoJsonLayer();
+            loadVectorTiles();
+          } else {
+            await loadGeoJson();
+            loadVectorTiles();
+            setStatus("Feature and tile layers loaded");
+          }
+        } catch (error) {
+          setStatus(error.message);
+          throw error;
+        }
+      }
+
+      function selectedMode() {
+        return document.querySelector('input[name="layerMode"]:checked').value;
+      }
+
+      document.getElementById("loadSelected").addEventListener("click", () => {
+        void loadMode(selectedMode());
+      });
+
+      document.getElementById("loadFeature").addEventListener("click", () => {
+        document.querySelector('input[value="feature"]').checked = true;
+        void loadMode("feature");
+      });
+
+      document.getElementById("loadTiles").addEventListener("click", () => {
+        document.querySelector('input[value="tile"]').checked = true;
+        void loadMode("tile");
+      });
+
+      document.getElementById("clearLayers").addEventListener("click", () => {
+        removeGeoJsonLayer();
+        removeVectorLayer();
+        map.closePopup();
+        setStatus("Layers cleared");
+      });
+    </script>
+  </body>
+</html>

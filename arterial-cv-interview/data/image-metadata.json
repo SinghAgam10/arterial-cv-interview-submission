@@ -1,0 +1,425 @@
+{
+  "routeId": "anon-route-001",
+  "images": [
+    {
+      "imageId": "img-001",
+      "sourcePath": "data/images/img-001.jpg",
+      "timestamp": "2026-01-01T12:00:00Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98979,
+        "latitude": 39.73933,
+        "heading": 63.0,
+        "altitude": 1600.8,
+        "accuracyMeters": 0.4
+      }
+    },
+    {
+      "imageId": "img-002",
+      "sourcePath": "data/images/img-002.jpg",
+      "timestamp": "2026-01-01T12:00:05Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98958,
+        "latitude": 39.73946,
+        "heading": 66.0,
+        "altitude": 1601.6,
+        "accuracyMeters": 0.8
+      }
+    },
+    {
+      "imageId": "img-003",
+      "sourcePath": "data/images/img-003.jpg",
+      "timestamp": "2026-01-01T12:00:10Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98937,
+        "latitude": 39.73959,
+        "heading": 69.0,
+        "altitude": 1602.4,
+        "accuracyMeters": 0.2
+      }
+    },
+    {
+      "imageId": "img-004",
+      "sourcePath": "data/images/img-004.jpg",
+      "timestamp": "2026-01-01T12:00:15Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98916,
+        "latitude": 39.73972,
+        "heading": 72.0,
+        "altitude": 1603.2,
+        "accuracyMeters": 0.6
+      }
+    },
+    {
+      "imageId": "img-005",
+      "sourcePath": "data/images/img-005.jpg",
+      "timestamp": "2026-01-01T12:00:20Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98895,
+        "latitude": 39.73985,
+        "heading": 75.0,
+        "altitude": 1604.0,
+        "accuracyMeters": 0.0
+      }
+    },
+    {
+      "imageId": "img-006",
+      "sourcePath": "data/images/img-006.jpg",
+      "timestamp": "2026-01-01T12:00:25Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98874,
+        "latitude": 39.73998,
+        "heading": 78.0,
+        "altitude": 1604.8,
+        "accuracyMeters": 0.4
+      }
+    },
+    {
+      "imageId": "img-007",
+      "sourcePath": "data/images/img-007.jpg",
+      "timestamp": "2026-01-01T12:00:30Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98853,
+        "latitude": 39.74011,
+        "heading": 81.0,
+        "altitude": 1605.6,
+        "accuracyMeters": 0.8
+      }
+    },
+    {
+      "imageId": "img-008",
+      "sourcePath": "data/images/img-008.jpg",
+      "timestamp": "2026-01-01T12:00:35Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98832,
+        "latitude": 39.74024,
+        "heading": 84.0,
+        "altitude": 1606.4,
+        "accuracyMeters": 0.2
+      }
+    },
+    {
+      "imageId": "img-009",
+      "sourcePath": "data/images/img-009.jpg",
+      "timestamp": "2026-01-01T12:00:40Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98811,
+        "latitude": 39.74037,
+        "heading": 87.0,
+        "altitude": 1607.2,
+        "accuracyMeters": 0.6
+      }
+    },
+    {
+      "imageId": "img-010",
+      "sourcePath": "data/images/img-010.jpg",
+      "timestamp": "2026-01-01T12:00:45Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.9879,
+        "latitude": 39.7405,
+        "heading": 90.0,
+        "altitude": 1608.0,
+        "accuracyMeters": 0.0
+      }
+    },
+    {
+      "imageId": "img-011",
+      "sourcePath": "data/images/img-011.jpg",
+      "timestamp": "2026-01-01T12:00:50Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98769,
+        "latitude": 39.74063,
+        "heading": 93.0,
+        "altitude": 1608.8,
+        "accuracyMeters": 0.4
+      }
+    },
+    {
+      "imageId": "img-012",
+      "sourcePath": "data/images/img-012.jpg",
+      "timestamp": "2026-01-01T12:00:55Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98748,
+        "latitude": 39.74076,
+        "heading": 96.0,
+        "altitude": 1609.6,
+        "accuracyMeters": 0.8
+      }
+    },
+    {
+      "imageId": "img-013",
+      "sourcePath": "data/images/img-013.jpg",
+      "timestamp": "2026-01-01T12:01:00Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98727,
+        "latitude": 39.74089,
+        "heading": 99.0,
+        "altitude": 1610.4,
+        "accuracyMeters": 0.2
+      }
+    },
+    {
+      "imageId": "img-014",
+      "sourcePath": "data/images/img-014.jpg",
+      "timestamp": "2026-01-01T12:01:05Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98706,
+        "latitude": 39.74102,
+        "heading": 102.0,
+        "altitude": 1611.2,
+        "accuracyMeters": 0.6
+      }
+    },
+    {
+      "imageId": "img-015",
+      "sourcePath": "data/images/img-015.jpg",
+      "timestamp": "2026-01-01T12:01:10Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98685,
+        "latitude": 39.74115,
+        "heading": 105.0,
+        "altitude": 1612.0,
+        "accuracyMeters": 0.0
+      }
+    },
+    {
+      "imageId": "img-016",
+      "sourcePath": "data/images/img-016.jpg",
+      "timestamp": "2026-01-01T12:01:15Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98664,
+        "latitude": 39.74128,
+        "heading": 108.0,
+        "altitude": 1612.8,
+        "accuracyMeters": 0.4
+      }
+    },
+    {
+      "imageId": "img-017",
+      "sourcePath": "data/images/img-017.jpg",
+      "timestamp": "2026-01-01T12:01:20Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98643,
+        "latitude": 39.74141,
+        "heading": 111.0,
+        "altitude": 1613.6,
+        "accuracyMeters": 0.8
+      }
+    },
+    {
+      "imageId": "img-018",
+      "sourcePath": "data/images/img-018.jpg",
+      "timestamp": "2026-01-01T12:01:25Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98622,
+        "latitude": 39.74154,
+        "heading": 114.0,
+        "altitude": 1614.4,
+        "accuracyMeters": 0.2
+      }
+    },
+    {
+      "imageId": "img-019",
+      "sourcePath": "data/images/img-019.jpg",
+      "timestamp": "2026-01-01T12:01:30Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98601,
+        "latitude": 39.74167,
+        "heading": 117.0,
+        "altitude": 1615.2,
+        "accuracyMeters": 0.6
+      }
+    },
+    {
+      "imageId": "img-020",
+      "sourcePath": "data/images/img-020.jpg",
+      "timestamp": "2026-01-01T12:01:35Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.9858,
+        "latitude": 39.7418,
+        "heading": 120.0,
+        "altitude": 1616.0,
+        "accuracyMeters": 0.0
+      }
+    },
+    {
+      "imageId": "img-021",
+      "sourcePath": "data/images/img-021.jpg",
+      "timestamp": "2026-01-01T12:01:40Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98559,
+        "latitude": 39.74193,
+        "heading": 123.0,
+        "altitude": 1616.8,
+        "accuracyMeters": 0.4
+      }
+    },
+    {
+      "imageId": "img-022",
+      "sourcePath": "data/images/img-022.jpg",
+      "timestamp": "2026-01-01T12:01:45Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98538,
+        "latitude": 39.74206,
+        "heading": 126.0,
+        "altitude": 1617.6,
+        "accuracyMeters": 0.8
+      }
+    },
+    {
+      "imageId": "img-023",
+      "sourcePath": "data/images/img-023.jpg",
+      "timestamp": "2026-01-01T12:01:50Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98517,
+        "latitude": 39.74219,
+        "heading": 129.0,
+        "altitude": 1618.4,
+        "accuracyMeters": 0.2
+      }
+    },
+    {
+      "imageId": "img-024",
+      "sourcePath": "data/images/img-024.jpg",
+      "timestamp": "2026-01-01T12:01:55Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98496,
+        "latitude": 39.74232,
+        "heading": 132.0,
+        "altitude": 1619.2,
+        "accuracyMeters": 0.6
+      }
+    },
+    {
+      "imageId": "img-025",
+      "sourcePath": "data/images/img-025.jpg",
+      "timestamp": "2026-01-01T12:02:00Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98475,
+        "latitude": 39.74245,
+        "heading": 135.0,
+        "altitude": 1620.0,
+        "accuracyMeters": 0.0
+      }
+    },
+    {
+      "imageId": "img-026",
+      "sourcePath": "data/images/img-026.jpg",
+      "timestamp": "2026-01-01T12:02:05Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98454,
+        "latitude": 39.74258,
+        "heading": 138.0,
+        "altitude": 1620.8,
+        "accuracyMeters": 0.4
+      }
+    },
+    {
+      "imageId": "img-027",
+      "sourcePath": "data/images/img-027.jpg",
+      "timestamp": "2026-01-01T12:02:10Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98433,
+        "latitude": 39.74271,
+        "heading": 141.0,
+        "altitude": 1621.6,
+        "accuracyMeters": 0.8
+      }
+    },
+    {
+      "imageId": "img-028",
+      "sourcePath": "data/images/img-028.jpg",
+      "timestamp": "2026-01-01T12:02:15Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98412,
+        "latitude": 39.74284,
+        "heading": 144.0,
+        "altitude": 1622.4,
+        "accuracyMeters": 0.2
+      }
+    },
+    {
+      "imageId": "img-029",
+      "sourcePath": "data/images/img-029.jpg",
+      "timestamp": "2026-01-01T12:02:20Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.98391,
+        "latitude": 39.74297,
+        "heading": 147.0,
+        "altitude": 1623.2,
+        "accuracyMeters": 0.6
+      }
+    },
+    {
+      "imageId": "img-030",
+      "sourcePath": "data/images/img-030.jpg",
+      "timestamp": "2026-01-01T12:02:25Z",
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "location": {
+        "longitude": -104.9837,
+        "latitude": 39.7431,
+        "heading": 150.0,
+        "altitude": 1624.0,
+        "accuracyMeters": 0.0
+      }
+    }
+  ]
+}
